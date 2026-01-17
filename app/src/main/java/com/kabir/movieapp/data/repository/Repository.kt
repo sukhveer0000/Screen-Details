@@ -1,30 +1,31 @@
 package com.kabir.movieapp.data.repository
 
 import com.kabir.movieapp.data.api.RetrofitInstance.api
-import com.kabir.movieapp.data.model.Movies
+import com.kabir.movieapp.data.model.HomeScreenMovies
 import com.kabir.movieapp.data.model.Result
-import retrofit2.Response
+import io.reactivex.rxjava3.core.Single
 
 class Repository {
 
-    suspend fun getPopularMoviesList(apiId: String): Response<Movies> {
-        return api.getPopularMoviesList(apiId)
+    fun getHomeMovies(apiId: String) : Single<HomeScreenMovies> {
+        return Single.zip(
+            api.getPopularMoviesList(apiId),
+            api.getTrendyMoviesList(apiId),
+            api.getTopRatedMoviesList(apiId),
+            api.getUpcomingMoviesList(apiId)
+        ){popular,trendy, topRated, upcoming ->
+            HomeScreenMovies(
+                popular = popular,
+                trendy = trendy,
+                topRated = topRated,
+                upcoming = upcoming
+            )
+        }
     }
 
-    suspend fun getTrendyMoviesList(apiId: String): Response<Movies> {
-        return api.getTrendyMoviesList(apiId)
+    fun getMovieDetails(id: Int, apiId: String): Single<Result>{
+        return api.getMovieDetails(id,apiId)
     }
 
-    suspend fun getTopRatedMoviesList(apiId: String): Response<Movies> {
-        return api.getTopRatedMoviesList(apiId)
-    }
-
-    suspend fun getUpcomingMoviesList(apiId: String): Response<Movies> {
-        return api.getUpcomingMoviesList(apiId)
-    }
-
-    suspend fun getMovieDetails(id: Int, apiId: String): Response<Result> {
-        return api.getMovieDetails(id, apiId)
-    }
 
 }

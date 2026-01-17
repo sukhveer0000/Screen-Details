@@ -38,7 +38,7 @@ import com.kabir.movieapp.utils.Constants
 import java.util.Locale
 
 @Composable
-fun MoviesTypes(navController: NavHostController, popularMovies: Movies, movieType: String) {
+fun MoviesTypes(navController: NavHostController, movies: Movies, movieType: String) {
 
     Spacer(modifier = Modifier.height(12.dp))
     Text(
@@ -50,8 +50,8 @@ fun MoviesTypes(navController: NavHostController, popularMovies: Movies, movieTy
     LazyRow(
         modifier = Modifier.fillMaxWidth()
     ) {
-        items(popularMovies.results.size) { it ->
-            val popularMovieInfo = popularMovies.results[it]
+        items(movies.results.size) { it ->
+            val popularMovieInfo = movies.results[it]
             val movieDetails = popularMovieInfo.id
             Card(
                 modifier = Modifier

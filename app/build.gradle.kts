@@ -69,7 +69,7 @@ dependencies {
 
     implementation("io.reactivex.rxjava3:rxkotlin:3.0.1")
     implementation("io.reactivex.rxjava3:rxandroid:3.0.1")
-    implementation("com.squareup.retrofit2:adapter-rxjava3:2.9.0")
+    implementation("com.squareup.retrofit2:adapter-rxjava3:3.0.0")
 
     implementation("com.github.bumptech.glide:glide:4.16.0")
 

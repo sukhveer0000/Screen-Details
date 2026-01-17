@@ -10,25 +10,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
-import com.kabir.movieapp.data.model.Movies
+import com.kabir.movieapp.data.model.MovieSection
 import com.kabir.movieapp.movietype.MoviesTypes
 import com.kabir.movieapp.viewModel.MovieViewModel
 
 @Composable
 fun MoviesScreen(navController: NavHostController) {
     val movieViewModel = viewModel<MovieViewModel>()
-    val state1 = movieViewModel.state1
-    val state2 = movieViewModel.state2
-    val state3 = movieViewModel.state3
-    val state4 = movieViewModel.state4
-
+    val state = movieViewModel.state
 
     Surface(modifier = Modifier.fillMaxSize()) {
         val moviesTypeList = listOf(
-            listOf(state1, "Popular Movies"),
-            listOf(state2, "Trendy Movies"),
-            listOf(state3, "Top Rated Movies"),
-            listOf(state4, "Upcoming Movies")
+            MovieSection(state.popular, "Popular Movies"),
+            MovieSection(state.trendy, "Trendy Movies"),
+            MovieSection(state.topRated, "Top Rated Movies"),
+            MovieSection(state.upcoming, "Upcoming Movies")
         )
         LazyColumn(
             modifier = Modifier
@@ -39,8 +35,8 @@ fun MoviesScreen(navController: NavHostController) {
             items(moviesTypeList.size) { index ->
                 MoviesTypes(
                     navController,
-                    popularMovies = moviesTypeList[index][0] as Movies,
-                    moviesTypeList[index][1] as String
+                    movies = moviesTypeList[index].movies,
+                    moviesTypeList[index].title
                 )
             }
 
